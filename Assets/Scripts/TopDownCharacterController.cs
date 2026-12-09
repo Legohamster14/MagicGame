@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -27,6 +28,10 @@ public class TopDownCharacterController : MonoBehaviour
     [SerializeField] private float m_playerSpeed = 200f;
     //The maximum speed the player can move
     [SerializeField] private float m_playerMaxSpeed = 1000f;
+
+    [Header("Spell parameters")]
+    //Test Spell ref
+    [SerializeField] private GameObject m_testSpellRef;
 
     #endregion
 
@@ -87,12 +92,12 @@ public class TopDownCharacterController : MonoBehaviour
             m_animator.SetFloat("Vertical", m_playerDirection.y);
         }
 
-        // check if an attack has been triggered.
-        if (m_attackAction.IsPressed())
-        {
-            // just log that an attack has been registered for now
-            // we will look at how to do this in future sessions.
-            Debug.Log("Attack!");
-        }
+        m_attackAction.performed += SpawnSpell;
+    }
+
+    void SpawnSpell(InputAction.CallbackContext ctx)
+    {
+        Debug.Log("Attack!");
+        Instantiate(m_testSpellRef, transform.position, transform.rotation);
     }
 }

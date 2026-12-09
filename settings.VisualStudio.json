@@ -33,5 +33,7 @@
   "copilot.general.javascript.enableJavaScriptProjectSystemCopilotFileNew": false,
   "copilot.general.search.enableDidYouMeanCodeSearchSupport": false,
   "copilot.general.test.enabled": false,
-  "copilot.general.test.enableInitialCoverage": false
+  "copilot.general.test.enableInitialCoverage": false,
+  "intellicode.general.csharpRefactorings": false,
+  "intellicode.general.showInlineDiffs": false
 }
