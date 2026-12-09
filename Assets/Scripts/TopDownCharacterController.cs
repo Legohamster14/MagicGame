@@ -29,11 +29,13 @@ public class TopDownCharacterController : MonoBehaviour
     //The maximum speed the player can move
     [SerializeField] private float m_playerMaxSpeed = 1000f;
 
+    #endregion
+
+    
     [Header("Spell parameters")]
     //Test Spell ref
     [SerializeField] private GameObject m_testSpellRef;
 
-    #endregion
 
     /// <summary>
     /// When the script first initialises this gets called.
@@ -55,7 +57,8 @@ public class TopDownCharacterController : MonoBehaviour
     /// </summary>
     void Start()
     {
-        //not currently used - left here for demonstration purposes.
+        //
+        m_attackAction.performed += SpawnSpell;
     }
 
     /// <summary>
@@ -92,7 +95,6 @@ public class TopDownCharacterController : MonoBehaviour
             m_animator.SetFloat("Vertical", m_playerDirection.y);
         }
 
-        m_attackAction.performed += SpawnSpell;
     }
 
     void SpawnSpell(InputAction.CallbackContext ctx)
