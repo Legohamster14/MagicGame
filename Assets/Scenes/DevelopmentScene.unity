@@ -6084,6 +6084,7 @@ MonoBehaviour:
   m_playerSpeed: 200
   m_playerMaxSpeed: 1000
   m_testSpellRef: {fileID: 8251092340670431166, guid: a9fd53025f0e28d46bef7bdd2e880403, type: 3}
+  m_playerCamera: {fileID: 519420031}
 --- !u!114 &1343588124
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6153,6 +6154,10 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: 4584a3d5-6668-4597-9ef7-b69c5dc94b16
     m_ActionName: 'Player/Build[/Keyboard/b]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 835ad29f-2f05-4057-a164-16b78c89b88a
+    m_ActionName: 'Player/CursorPos[/Mouse/position]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player

@@ -36,6 +36,11 @@ public class TopDownCharacterController : MonoBehaviour
     //Test Spell ref
     [SerializeField] private GameObject m_testSpellRef;
 
+    private PlayerInput m_playerInput;
+    private InputAction m_cursorPos;
+
+    [Header("References")]
+    [SerializeField] private Camera m_playerCamera;
 
     /// <summary>
     /// When the script first initialises this gets called.
@@ -46,6 +51,10 @@ public class TopDownCharacterController : MonoBehaviour
         //bind movement inputs to variables
         m_moveAction = InputSystem.actions.FindAction("Move");
         m_attackAction = InputSystem.actions.FindAction("Attack");
+
+        m_playerInput = GetComponent<PlayerInput>();
+        InputActionMap spellInputMap = m_playerInput.currentActionMap;
+        m_cursorPos = spellInputMap.FindAction("CursorPos");
         
         //get components from Character game object so that we can use them later.
         m_animator = GetComponent<Animator>();
@@ -99,7 +108,12 @@ public class TopDownCharacterController : MonoBehaviour
 
     void SpawnSpell(InputAction.CallbackContext ctx)
     {
-        Debug.Log("Attack!");
-        Instantiate(m_testSpellRef, transform.position, transform.rotation);
+        GameObject newSpell = Instantiate(m_testSpellRef, transform.position, transform.rotation);
+        Vector2 dif = m_playerCamera.ScreenToWorldPoint(m_cursorPos.ReadValue<Vector2>());
+        dif -= new Vector2(transform.position.x, transform.position.y);
+        dif = Vector2.Normalize(dif);
+        float angle = Mathf.Atan2(dif.y, dif.x) * 180 / Mathf.PI;
+        newSpell.transform.eulerAngles = new Vector3(0f, 0f, angle - 90f);
+
     }
 }
