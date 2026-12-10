@@ -1,6 +1,7 @@
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
 
 /// <summary>
 /// A class to control the top-down character.
@@ -33,14 +34,25 @@ public class TopDownCharacterController : MonoBehaviour
 
     
     [Header("Spell parameters")]
-    //Test Spell ref
     [SerializeField] private GameObject m_testSpellRef;
+    [SerializeField] private float m_spellLifetime = 5f;
 
+    //Keybinds
     private PlayerInput m_playerInput;
     private InputAction m_cursorPos;
+    private InputAction m_enableBuildMode;
+    private InputAction m_destroyAction;
+
+    private bool m_bBuildModeEnabled;
+
 
     [Header("References")]
     [SerializeField] private Camera m_playerCamera;
+    [SerializeField] private GameObject m_Staff;
+    [SerializeField] private GameObject m_buildUI;
+	[SerializeField] private GameObject m_spellUI;
+
+	public GameObject m_selectedBuilding;
 
     /// <summary>
     /// When the script first initialises this gets called.
@@ -52,14 +64,21 @@ public class TopDownCharacterController : MonoBehaviour
         m_moveAction = InputSystem.actions.FindAction("Move");
         m_attackAction = InputSystem.actions.FindAction("Attack");
 
+        //binds input from my action map
         m_playerInput = GetComponent<PlayerInput>();
         InputActionMap spellInputMap = m_playerInput.currentActionMap;
         m_cursorPos = spellInputMap.FindAction("CursorPos");
-        
-        //get components from Character game object so that we can use them later.
-        m_animator = GetComponent<Animator>();
+        m_enableBuildMode = spellInputMap.FindAction("Build");
+        m_destroyAction = spellInputMap.FindAction("DestroyBuilding");
+
+		//get components from Character game object so that we can use them later.
+		m_animator = GetComponent<Animator>();
         m_rigidbody = GetComponent<Rigidbody2D>();
-    }
+
+        //Set default ui
+		m_buildUI.SetActive(false);
+		m_spellUI.SetActive(true);
+	}
 
     /// <summary>
     /// Called after Awake(), and is used to initialize variables e.g. set values on the player
@@ -68,7 +87,9 @@ public class TopDownCharacterController : MonoBehaviour
     {
         //
         m_attackAction.performed += SpawnSpell;
-    }
+        m_enableBuildMode.performed += ToggleBuildMode;
+        
+	}
 
     /// <summary>
     /// When a fixed update loop is called, it runs at a constant rate, regardless of pc performance.
@@ -104,16 +125,81 @@ public class TopDownCharacterController : MonoBehaviour
             m_animator.SetFloat("Vertical", m_playerDirection.y);
         }
 
-    }
+
+		Vector2 dif = GetCursorPosInWorldRelativeToPlayer();
+		dif -= new Vector2(transform.position.x, transform.position.y);
+		dif = Vector2.Normalize(dif);
+		float angle = Mathf.Atan2(dif.y, dif.x) * 180 / Mathf.PI;
+        m_Staff.transform.eulerAngles = new Vector3(0f, 0f, angle);
+	}
+
+    Vector2 GetCursorPosInWorldRelativeToPlayer()
+	{
+		Vector2 dif = m_playerCamera.ScreenToWorldPoint(m_cursorPos.ReadValue<Vector2>());
+        return dif;
+	}
 
     void SpawnSpell(InputAction.CallbackContext ctx)
     {
-        GameObject newSpell = Instantiate(m_testSpellRef, transform.position, transform.rotation);
-        Vector2 dif = m_playerCamera.ScreenToWorldPoint(m_cursorPos.ReadValue<Vector2>());
+        Vector2 dif = GetCursorPosInWorldRelativeToPlayer();
         dif -= new Vector2(transform.position.x, transform.position.y);
         dif = Vector2.Normalize(dif);
         float angle = Mathf.Atan2(dif.y, dif.x) * 180 / Mathf.PI;
+        GameObject newSpell = Instantiate(m_testSpellRef, transform.position, transform.rotation);
         newSpell.transform.eulerAngles = new Vector3(0f, 0f, angle - 90f);
+        Destroy(newSpell, m_spellLifetime);
+	}
 
+    void PlaceBuilding(InputAction.CallbackContext ctx)
+    {
+        if (!Physics2D.OverlapPoint(GetCursorPosInWorldRelativeToPlayer()) &&
+			EventSystem.current.IsPointerOverGameObject() && InputSystem.)
+        {
+            Vector2 cursorPos = GetCursorPosInWorldRelativeToPlayer();
+            if (m_selectedBuilding)
+            {
+                Instantiate(m_selectedBuilding, new Vector3(cursorPos.x, cursorPos.y), new Quaternion());
+            }
+        }
+        //if (EventSystem.current.IsPointerOverGameObject())
+        //{
+        //}
+    }
+
+    void DestroyBuilding(InputAction.CallbackContext ctx)
+    {
+		//if (!EventSystem.current.IsPointerOverGameObject() && )
+  //      {
+
+  //      }
+
+	}
+
+	void ToggleBuildMode(InputAction.CallbackContext ctx)
+    {
+        m_bBuildModeEnabled = !m_bBuildModeEnabled;
+        Debug.Log($"build mode is {m_bBuildModeEnabled}");
+        if (m_bBuildModeEnabled)
+        {
+			m_attackAction.performed -= SpawnSpell;
+			m_attackAction.performed += PlaceBuilding;
+            m_destroyAction.performed += DestroyBuilding;
+			m_buildUI.SetActive(true);
+            m_spellUI.SetActive(false);
+		}
+		else
+		{
+			m_attackAction.performed += SpawnSpell;
+			m_attackAction.performed -= PlaceBuilding;
+            m_destroyAction.performed -= DestroyBuilding;
+            m_selectedBuilding = null;
+			m_buildUI.SetActive(false);
+			m_spellUI.SetActive(true);
+		}
+	}
+
+    public void SetSelectedBuilding(GameObject building)
+    {
+        m_selectedBuilding = building;
     }
 }

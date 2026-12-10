@@ -125,6 +125,16 @@
                     "interactions": "",
                     "initialStateCheck": true,
                     "priority": 0
+                },
+                {
+                    "name": "DestroyBuilding",
+                    "type": "Button",
+                    "id": "f74b6144-d965-4a28-b0a2-4a68b33ce63b",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -257,6 +267,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "CursorPos",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "3f0ebb22-f5e1-431c-9e65-36890101f8d6",
+                    "path": "<Mouse>/rightButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "DestroyBuilding",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
