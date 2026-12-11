@@ -153,7 +153,7 @@ public class TopDownCharacterController : MonoBehaviour
     void PlaceBuilding(InputAction.CallbackContext ctx)
     {
         if (!Physics2D.OverlapPoint(GetCursorPosInWorldRelativeToPlayer()) &&
-			EventSystem.current.IsPointerOverGameObject() && InputSystem.)
+			!EventSystem.current.IsPointerOverGameObject())
         {
             Vector2 cursorPos = GetCursorPosInWorldRelativeToPlayer();
             if (m_selectedBuilding)
@@ -161,10 +161,7 @@ public class TopDownCharacterController : MonoBehaviour
                 Instantiate(m_selectedBuilding, new Vector3(cursorPos.x, cursorPos.y), new Quaternion());
             }
         }
-        //if (EventSystem.current.IsPointerOverGameObject())
-        //{
-        //}
-    }
+	}
 
     void DestroyBuilding(InputAction.CallbackContext ctx)
     {
