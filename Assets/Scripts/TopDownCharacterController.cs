@@ -2,6 +2,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 /// <summary>
 /// A class to control the top-down character.
@@ -32,7 +33,8 @@ public class TopDownCharacterController : MonoBehaviour
 
     #endregion
 
-    
+    #region Student Variables
+
     [Header("Spell parameters")]
     [SerializeField] private GameObject m_testSpellRef;
     [SerializeField] private float m_spellLifetime = 5f;
@@ -51,8 +53,22 @@ public class TopDownCharacterController : MonoBehaviour
     [SerializeField] private GameObject m_Staff;
     [SerializeField] private GameObject m_buildUI;
 	[SerializeField] private GameObject m_spellUI;
+    [SerializeField] private Image m_healthBar;
+    [SerializeField] private Image m_manaBar;
 
-	public GameObject m_selectedBuilding;
+    public GameObject m_selectedBuilding;
+
+    [Header("Player Stats")]
+    private int m_startingMaxHealth = 100;
+    private int m_startingMaxMana = 100;
+    [SerializeField] private float m_maxHealth = 100;
+    [SerializeField] private float m_maxMana = 100;
+    [SerializeField] private float m_currentHealth;
+    [SerializeField] private float m_currentMana;
+    [SerializeField] private float m_healthRegen;
+    [SerializeField] private float m_manaRegen;
+
+    #endregion
 
     /// <summary>
     /// When the script first initialises this gets called.
@@ -85,11 +101,12 @@ public class TopDownCharacterController : MonoBehaviour
     /// </summary>
     void Start()
     {
-        //
         m_attackAction.performed += SpawnSpell;
         m_enableBuildMode.performed += ToggleBuildMode;
-        
-	}
+
+        m_currentHealth = m_startingMaxHealth;
+        m_currentMana = m_startingMaxMana;
+    }
 
     /// <summary>
     /// When a fixed update loop is called, it runs at a constant rate, regardless of pc performance.
@@ -131,7 +148,9 @@ public class TopDownCharacterController : MonoBehaviour
 		dif = Vector2.Normalize(dif);
 		float angle = Mathf.Atan2(dif.y, dif.x) * 180 / Mathf.PI;
         m_Staff.transform.eulerAngles = new Vector3(0f, 0f, angle);
-	}
+
+        UpdateUI();
+    }
 
     Vector2 GetCursorPosInWorldRelativeToPlayer()
 	{
@@ -165,12 +184,21 @@ public class TopDownCharacterController : MonoBehaviour
 
     void DestroyBuilding(InputAction.CallbackContext ctx)
     {
-		//if (!EventSystem.current.IsPointerOverGameObject() && )
-  //      {
+        if (!EventSystem.current.IsPointerOverGameObject() &&
+            Physics2D.OverlapPoint(GetCursorPosInWorldRelativeToPlayer()))
+        {
+            GameObject highlightedObject = Physics2D.OverlapPoint(GetCursorPosInWorldRelativeToPlayer()).gameObject;
+            if (highlightedObject.CompareTag("Building"))
+            {
+                Destroy(highlightedObject);
+            }
+            else
+            {
+                return;
+            }
+        }
 
-  //      }
-
-	}
+    }
 
 	void ToggleBuildMode(InputAction.CallbackContext ctx)
     {
@@ -198,5 +226,11 @@ public class TopDownCharacterController : MonoBehaviour
     public void SetSelectedBuilding(GameObject building)
     {
         m_selectedBuilding = building;
+    }
+
+    void UpdateUI()
+    {
+        m_healthBar.fillAmount = m_maxHealth / m_currentHealth * 100;
+        m_manaBar.fillAmount = m_maxMana / m_currentMana * 100;
     }
 }

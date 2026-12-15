@@ -35,5 +35,11 @@
   "copilot.general.test.enabled": false,
   "copilot.general.test.enableInitialCoverage": false,
   "intellicode.general.csharpRefactorings": false,
-  "intellicode.general.showInlineDiffs": false
+  "intellicode.general.showInlineDiffs": false,
+  "textEditor.codeCompletions.general.codeCompletionsProviders": [
+    "intellicode"
+  ],
+  "textEditor.codeCompletions.preferences.showCodeCompletionsOnNewLines": true,
+  "textEditor.codeCompletions.preferences.acceptPartialSuggestionWord": false,
+  "textEditor.codeCompletions.preferences.acceptPartialSuggestionLine": false
 }
