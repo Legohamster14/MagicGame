@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using TMPro;
 
 /// <summary>
 /// A class to control the top-down character.
@@ -36,8 +37,9 @@ public class TopDownCharacterController : MonoBehaviour
     #region Student Variables
 
     [Header("Spell parameters")]
-    [SerializeField] private GameObject m_testSpellRef;
+    [SerializeField] private GameObject m_selectedSpell;
     [SerializeField] private float m_spellLifetime = 5f;
+    [SerializeField] private GameObject[9]
 
     //Keybinds
     private PlayerInput m_playerInput;
@@ -55,18 +57,22 @@ public class TopDownCharacterController : MonoBehaviour
 	[SerializeField] private GameObject m_spellUI;
     [SerializeField] private Image m_healthBar;
     [SerializeField] private Image m_manaBar;
-
-    public GameObject m_selectedBuilding;
+    [SerializeField] private TextMeshProUGUI m_healthUIText;
+    [SerializeField] private TextMeshProUGUI m_manaUIText;
+    [SerializeField] private GameObject m_selectedBuilding;
 
     [Header("Player Stats")]
-    private int m_startingMaxHealth = 100;
-    private int m_startingMaxMana = 100;
-    [SerializeField] private float m_maxHealth = 100;
-    [SerializeField] private float m_maxMana = 100;
+    [SerializeField] private float m_maxHealth;
+    [SerializeField] private float m_maxMana;
     [SerializeField] private float m_currentHealth;
     [SerializeField] private float m_currentMana;
     [SerializeField] private float m_healthRegen;
     [SerializeField] private float m_manaRegen;
+    [SerializeField] private int m_souls = 0;
+    private float m_startingMaxHealth = 100;
+    private float m_startingHealthRegen = 1;
+    private float m_startingMaxMana = 100;
+    private float m_startingManaRegen = 1;
 
     #endregion
 
@@ -105,7 +111,11 @@ public class TopDownCharacterController : MonoBehaviour
         m_enableBuildMode.performed += ToggleBuildMode;
 
         m_currentHealth = m_startingMaxHealth;
+        m_maxHealth = m_startingMaxHealth;
         m_currentMana = m_startingMaxMana;
+        m_maxMana = m_startingMaxMana;
+        m_healthRegen = m_startingHealthRegen;
+        m_manaRegen = m_startingManaRegen;
     }
 
     /// <summary>
@@ -149,6 +159,7 @@ public class TopDownCharacterController : MonoBehaviour
 		float angle = Mathf.Atan2(dif.y, dif.x) * 180 / Mathf.PI;
         m_Staff.transform.eulerAngles = new Vector3(0f, 0f, angle);
 
+        RegenStats();
         UpdateUI();
     }
 
@@ -160,13 +171,17 @@ public class TopDownCharacterController : MonoBehaviour
 
     void SpawnSpell(InputAction.CallbackContext ctx)
     {
-        Vector2 dif = GetCursorPosInWorldRelativeToPlayer();
-        dif -= new Vector2(transform.position.x, transform.position.y);
-        dif = Vector2.Normalize(dif);
-        float angle = Mathf.Atan2(dif.y, dif.x) * 180 / Mathf.PI;
-        GameObject newSpell = Instantiate(m_testSpellRef, transform.position, transform.rotation);
-        newSpell.transform.eulerAngles = new Vector3(0f, 0f, angle - 90f);
-        Destroy(newSpell, m_spellLifetime);
+        if (m_selectedSpell.GetComponent<ProjectileSpellManager>().GetCost() <= m_currentMana)
+        {
+            m_currentMana -= m_selectedSpell.GetComponent<ProjectileSpellManager>().GetCost();
+            Vector2 dif = GetCursorPosInWorldRelativeToPlayer();
+            dif -= new Vector2(transform.position.x, transform.position.y);
+            dif = Vector2.Normalize(dif);
+            float angle = Mathf.Atan2(dif.y, dif.x) * 180 / Mathf.PI;
+            GameObject newSpell = Instantiate(m_selectedSpell, transform.position, transform.rotation);
+            newSpell.transform.eulerAngles = new Vector3(0f, 0f, angle - 90f);
+            Destroy(newSpell, m_spellLifetime);
+        }
 	}
 
     void PlaceBuilding(InputAction.CallbackContext ctx)
@@ -228,9 +243,44 @@ public class TopDownCharacterController : MonoBehaviour
         m_selectedBuilding = building;
     }
 
+    public void SetSelectedSpell(InputAction.CallbackContext ctx)
+    {
+        char input = ctx.ReadValue<char>();
+        switch (input)
+        {
+            case '1':
+                break;
+            case '2':
+                break;
+            case '3':
+                break;
+            case '4':
+                break;
+            case '5':
+                break;
+            case '6':
+                break;
+            case '7':
+                break;
+            case '8':
+                break;
+            case '9':
+                break;
+        }
+    }
+
+
+    void RegenStats()
+    {
+        m_currentHealth = Mathf.Clamp(m_currentHealth + m_healthRegen * Time.deltaTime, 0f, m_maxHealth);
+        m_currentMana = Mathf.Clamp(m_currentMana + m_manaRegen * Time.deltaTime, 0f, m_maxMana);
+    }
+
     void UpdateUI()
     {
-        m_healthBar.fillAmount = m_maxHealth / m_currentHealth * 100;
-        m_manaBar.fillAmount = m_maxMana / m_currentMana * 100;
+        m_healthBar.fillAmount = m_currentHealth / m_maxHealth;
+        m_healthUIText.text = Mathf.RoundToInt(m_currentHealth).ToString();
+        m_manaBar.fillAmount = m_currentMana / m_maxMana;
+        m_manaUIText.text = Mathf.RoundToInt(m_currentMana).ToString();
     }
 }

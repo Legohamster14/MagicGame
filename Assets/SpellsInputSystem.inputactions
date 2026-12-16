@@ -7,10 +7,10 @@
             "id": "450995b9-d266-428b-a0a9-dfac2e4c1ee7",
             "actions": [
                 {
-                    "name": "Hotbar1",
-                    "type": "Button",
+                    "name": "HotbarSelector",
+                    "type": "PassThrough",
                     "id": "fa655a86-03d0-4309-90d1-41b78cbc532f",
-                    "expectedControlType": "",
+                    "expectedControlType": "Key",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false,
@@ -141,11 +141,11 @@
                 {
                     "name": "",
                     "id": "8ae84b57-dc9a-4593-8c6b-8071c291f6ee",
-                    "path": "<Keyboard>/1",
+                    "path": "<Keyboard>/#(1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Hotbar1",
+                    "action": "HotbarSelector",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
