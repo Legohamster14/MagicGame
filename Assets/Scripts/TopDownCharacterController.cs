@@ -1,9 +1,10 @@
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
-using TMPro;
+using UnityEngine.Windows;
 
 /// <summary>
 /// A class to control the top-down character.
@@ -39,13 +40,15 @@ public class TopDownCharacterController : MonoBehaviour
     [Header("Spell parameters")]
     [SerializeField] private GameObject m_selectedSpell;
     [SerializeField] private float m_spellLifetime = 5f;
-    [SerializeField] private GameObject[9]
+    [SerializeField] private GameObject[] m_activeSpellSlots = new GameObject[9];
+    private int m_currentSelectedSpellSlot = 0;
 
     //Keybinds
     private PlayerInput m_playerInput;
     private InputAction m_cursorPos;
     private InputAction m_enableBuildMode;
     private InputAction m_destroyAction;
+    private InputAction m_hotbarSelectorAction;
 
     private bool m_bBuildModeEnabled;
 
@@ -92,6 +95,7 @@ public class TopDownCharacterController : MonoBehaviour
         m_cursorPos = spellInputMap.FindAction("CursorPos");
         m_enableBuildMode = spellInputMap.FindAction("Build");
         m_destroyAction = spellInputMap.FindAction("DestroyBuilding");
+        m_hotbarSelectorAction = spellInputMap.FindAction("HotbarSelector");
 
 		//get components from Character game object so that we can use them later.
 		m_animator = GetComponent<Animator>();
@@ -109,14 +113,18 @@ public class TopDownCharacterController : MonoBehaviour
     {
         m_attackAction.performed += SpawnSpell;
         m_enableBuildMode.performed += ToggleBuildMode;
+        m_hotbarSelectorAction.performed += SetSelectedSpell;
 
-        m_currentHealth = m_startingMaxHealth;
+		m_currentHealth = m_startingMaxHealth;
         m_maxHealth = m_startingMaxHealth;
         m_currentMana = m_startingMaxMana;
         m_maxMana = m_startingMaxMana;
         m_healthRegen = m_startingHealthRegen;
         m_manaRegen = m_startingManaRegen;
-    }
+
+		m_selectedSpell = m_activeSpellSlots[m_currentSelectedSpellSlot];
+
+	}
 
     /// <summary>
     /// When a fixed update loop is called, it runs at a constant rate, regardless of pc performance.
@@ -245,30 +253,24 @@ public class TopDownCharacterController : MonoBehaviour
 
     public void SetSelectedSpell(InputAction.CallbackContext ctx)
     {
-        char input = ctx.ReadValue<char>();
-        switch (input)
-        {
-            case '1':
-                break;
-            case '2':
-                break;
-            case '3':
-                break;
-            case '4':
-                break;
-            case '5':
-                break;
-            case '6':
-                break;
-            case '7':
-                break;
-            case '8':
-                break;
-            case '9':
-                break;
-        }
+        int input = Mathf.CeilToInt(ctx.ReadValue<float>());
+        input--;
+        Debug.Log(input);
+        if (m_activeSpellSlots.Length > input && input >= 0)
+		{
+			m_currentSelectedSpellSlot = input;
+			m_selectedSpell = m_activeSpellSlots[m_currentSelectedSpellSlot];
+		}
     }
 
+    public void SetSpellInSlot(int slot, GameObject newSpell)
+	{
+		if (m_activeSpellSlots.Length > slot && slot >= 0)
+		{
+            m_activeSpellSlots[slot] = newSpell;
+            m_selectedSpell = m_currentSelectedSpellSlot != slot ? m_selectedSpell : m_activeSpellSlots[slot];
+		}
+    }
 
     void RegenStats()
     {

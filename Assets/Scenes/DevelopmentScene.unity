@@ -17581,6 +17581,16 @@ MonoBehaviour:
   m_playerMaxSpeed: 1000
   m_selectedSpell: {fileID: 8251092340670431166, guid: a9fd53025f0e28d46bef7bdd2e880403, type: 3}
   m_spellLifetime: 5
+  m_activeSpellSlots:
+  - {fileID: 8251092340670431166, guid: a9fd53025f0e28d46bef7bdd2e880403, type: 3}
+  - {fileID: 8251092340670431166, guid: 95cc3e72084da60429e74efe5f6b64a8, type: 3}
+  - {fileID: 8251092340670431166, guid: a9fd53025f0e28d46bef7bdd2e880403, type: 3}
+  - {fileID: 8251092340670431166, guid: a9fd53025f0e28d46bef7bdd2e880403, type: 3}
+  - {fileID: 8251092340670431166, guid: a9fd53025f0e28d46bef7bdd2e880403, type: 3}
+  - {fileID: 8251092340670431166, guid: a9fd53025f0e28d46bef7bdd2e880403, type: 3}
+  - {fileID: 8251092340670431166, guid: a9fd53025f0e28d46bef7bdd2e880403, type: 3}
+  - {fileID: 8251092340670431166, guid: a9fd53025f0e28d46bef7bdd2e880403, type: 3}
+  - {fileID: 8251092340670431166, guid: a9fd53025f0e28d46bef7bdd2e880403, type: 3}
   m_playerCamera: {fileID: 519420031}
   m_Staff: {fileID: 139786171}
   m_buildUI: {fileID: 129584346}
@@ -17595,7 +17605,7 @@ MonoBehaviour:
   m_currentHealth: 0
   m_currentMana: 0
   m_healthRegen: 10
-  m_manaRegen: 10
+  m_manaRegen: 1000
   m_souls: 0
 --- !u!114 &1343588124
 MonoBehaviour:
@@ -17626,42 +17636,6 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: fa655a86-03d0-4309-90d1-41b78cbc532f
     m_ActionName: 'Player/Hotbar1[/Keyboard/1]'
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 546e9ce3-4338-45fd-b2a5-447815ecdaae
-    m_ActionName: 'Player/Hotbar2[/Keyboard/2]'
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: c800cec6-8b96-4a74-b1ed-d5d8229ebee8
-    m_ActionName: 'Player/Hotbar3[/Keyboard/3]'
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: b4e82b22-7857-46c3-99e5-4e20b7e511c2
-    m_ActionName: 'Player/Hotbar4[/Keyboard/4]'
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 082d3715-9ffe-4b9c-aac0-7fe31d3acb9c
-    m_ActionName: 'Player/Hotbar5[/Keyboard/5]'
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 6b132d42-eebc-40de-a2ec-50b922285853
-    m_ActionName: 'Player/Hotbar6[/Keyboard/6]'
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 7d1b23af-ca2b-400c-b4fc-5d67340e1bc7
-    m_ActionName: 'Player/Hotbar7[/Keyboard/7]'
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 6e7d9928-474f-4fbd-af77-95f6762c4572
-    m_ActionName: 'Player/Hotbar8[/Keyboard/8]'
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: a4883148-3635-4836-9f02-7dfd5b7bf819
-    m_ActionName: 'Player/Hotbar9[/Keyboard/9]'
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 92bd5902-68dc-4921-aebc-5512aed14144
-    m_ActionName: 'Player/Hotbar10[/Keyboard/0]'
   - m_PersistentCalls:
       m_Calls: []
     m_ActionId: 4584a3d5-6668-4597-9ef7-b69c5dc94b16
